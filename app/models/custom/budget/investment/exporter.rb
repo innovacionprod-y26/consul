@@ -1,3 +1,5 @@
+load Rails.root.join("app", "models", "budget", "investment", "exporter.rb")
+
 class Budget::Investment::Exporter
   require "csv"
   include JsonExporter

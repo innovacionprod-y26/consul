@@ -1,4 +1,6 @@
-class Admin::Settings::ConfigurationTabComponent < ApplicationComponent
+load Rails.root.join("app", "components", "admin", "settings", "configuration_tab_component.rb")
+
+class Admin::Settings::ConfigurationTabComponent
   def settings
     %w[
       official_level_1_name

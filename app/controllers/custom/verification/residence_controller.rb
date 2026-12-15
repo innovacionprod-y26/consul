@@ -1,4 +1,6 @@
-class Verification::ResidenceController < ApplicationController
+load Rails.root.join("app", "controllers", "verification", "residence_controller.rb")
+
+class Verification::ResidenceController
   before_action :authenticate_user!
   before_action :verify_verified!
   before_action :verify_lock, only: [:new, :create]

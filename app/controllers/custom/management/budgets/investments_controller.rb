@@ -1,10 +1,12 @@
-class Management::Budgets::InvestmentsController < Management::BaseController
+load Rails.root.join("app", "controllers", "management", "budgets", "investments_controller.rb")
+
+class Management::Budgets::InvestmentsController
   include Translatable
   include ImageAttributes
   include DocumentAttributes
   include MapLocationAttributes
   include FeatureFlags
-  
+
   feature_flag :budgets
 
   before_action :load_budget

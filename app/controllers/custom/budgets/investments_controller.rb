@@ -1,5 +1,7 @@
+load Rails.root.join("app", "controllers", "budgets", "investments_controller.rb")
+
 module Budgets
-  class InvestmentsController < ApplicationController
+  class InvestmentsController
     include FeatureFlags
     include CommentableActions
     include FlagActions
@@ -11,12 +13,12 @@ module Budgets
 
     PER_PAGE = 10
 
+    prepend_before_action :load_budget, except: :json_data
+
     before_action :authenticate_user!, except: [:index, :show, :json_data]
-    before_action :load_budget, except: :json_data
 
     authorize_resource :budget, except: :json_data
-    load_and_authorize_resource :investment, through: :budget, class: "Budget::Investment",
-                                except: :json_data
+    load_and_authorize_resource :investment, through: :budget, class: "Budget::Investment", except: :json_data
 
     before_action :load_ballot, only: [:index, :show]
     before_action :load_heading, only: [:index, :show]

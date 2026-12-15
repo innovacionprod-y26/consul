@@ -1,6 +1,8 @@
-class Layout::FooterComponent < ApplicationComponent
-  use_helpers :content_block
-  
+load Rails.root.join("app", "components", "layout", "footer_component.rb")
+
+class Layout::FooterComponent
+  delegate :content_block, to: :helpers
+
   def render?
     !Rails.application.multitenancy_management_mode?
   end

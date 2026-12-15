@@ -1,6 +1,8 @@
-class Budgets::BudgetComponent < ApplicationComponent
+load Rails.root.join("app", "components", "budgets", "budget_component.rb")
+
+class Budgets::BudgetComponent
   attr_reader :budget
-  use_helpers :attached_background_css
+  delegate :attached_background_css, to: :helpers
 
   def initialize(budget)
     @budget = budget

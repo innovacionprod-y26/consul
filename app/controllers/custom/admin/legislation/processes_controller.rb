@@ -1,4 +1,6 @@
-class Admin::Legislation::ProcessesController < Admin::Legislation::BaseController
+load Rails.root.join("app", "controllers", "admin", "legislation", "processes_controller.rb")
+
+class Admin::Legislation::ProcessesController
   include Translatable
   include ImageAttributes
   include DocumentAttributes

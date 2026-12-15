@@ -1,3 +1,5 @@
+load Rails.root.join("app", "models", "abilities", "common.rb")
+
 module Abilities
   class Common
     include CanCan::Ability

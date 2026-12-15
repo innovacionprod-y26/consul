@@ -1,5 +1,7 @@
+load Rails.root.join("app", "models", "budget", "investment.rb")
+
 class Budget
-  class Investment < ApplicationRecord
+  class Investment
     SORTING_OPTIONS = { id: "id", supports: "cached_votes_up" }.freeze
 
     CATEGORY_OPTIONS = %w[
@@ -36,7 +38,6 @@ class Budget
 
     include Rails.application.routes.url_helpers
     include Measurable
-    include Sanitizable
     include Taggable
     include Searchable
     include Reclassification

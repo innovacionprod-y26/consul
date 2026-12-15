@@ -1,4 +1,6 @@
-class Legislation::AnswersController < Legislation::BaseController
+load Rails.root.join("app", "controllers", "legislation", "answers_controller.rb")
+
+class Legislation::AnswersController
   before_action :authenticate_user!
 
   load_and_authorize_resource :process

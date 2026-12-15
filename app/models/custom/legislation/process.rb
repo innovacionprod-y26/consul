@@ -1,4 +1,6 @@
-class Legislation::Process < ApplicationRecord
+load Rails.root.join("app", "models", "legislation", "process.rb")
+
+class Legislation::Process
   include ActsAsParanoidAliases
   include Taggable
   include Milestoneable
@@ -145,7 +147,7 @@ class Legislation::Process < ApplicationRecord
   def total_comments_and_proposals
     total_comments + proposals.count
   end
-  
+
   def questions_comments
     comments_list = []
     # Iterate over each question in the process
@@ -157,7 +159,7 @@ class Legislation::Process < ApplicationRecord
     end
     comments_list
   end
-  
+
 
   def status
     today = Date.current

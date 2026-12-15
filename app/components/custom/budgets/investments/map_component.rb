@@ -1,6 +1,8 @@
-class Budgets::Investments::MapComponent < ApplicationComponent
+load Rails.root.join("app", "components", "budgets", "investments", "map_component.rb")
+
+class Budgets::Investments::MapComponent
   attr_reader :heading, :investments
-  use_helpers :render_map
+  delegate :render_map, to: :helpers
 
   def initialize(investments, heading:)
     @investments = investments

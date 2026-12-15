@@ -1,9 +1,11 @@
-class Debates::FormComponent < ApplicationComponent
+load Rails.root.join("app", "components", "debates", "form_component.rb")
+
+class Debates::FormComponent
   include TranslatableFormHelper
   include GlobalizeHelper
-  
+
   attr_reader :debate
-  use_helpers :suggest_data
+  delegate :suggest_data, to: :helpers
 
   def initialize(debate)
     @debate = debate

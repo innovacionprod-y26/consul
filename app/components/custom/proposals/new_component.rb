@@ -1,7 +1,9 @@
-class Proposals::NewComponent < ApplicationComponent
+load Rails.root.join("app", "components", "proposals", "new_component.rb")
+
+class Proposals::NewComponent
   include Header
   attr_reader :proposal
-  use_helpers :new_window_link_to
+  delegate :new_window_link_to, to: :helpers
 
   def initialize(proposal)
     @proposal = proposal

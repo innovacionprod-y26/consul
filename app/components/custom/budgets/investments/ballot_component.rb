@@ -1,6 +1,8 @@
-class Budgets::Investments::BallotComponent < ApplicationComponent
+load Rails.root.join("app", "components", "budgets", "investments", "ballot_component.rb")
+
+class Budgets::Investments::BallotComponent
   attr_reader :investment, :investment_ids, :ballot
-  use_helpers :current_user, :heading_link, :link_to_verify_account, :link_to_signin, :link_to_signup
+  delegate :current_user, :heading_link, :link_to_verify_account, :link_to_signin, :link_to_signup, to: :helpers
 
   def initialize(investment:, investment_ids:, ballot:)
     @investment = investment

@@ -1,6 +1,8 @@
-class Shared::AgreeWithTermsOfServiceFieldComponent < ApplicationComponent
+load Rails.root.join("app", "components", "shared", "agree_with_terms_of_service_field_component.rb")
+
+class Shared::AgreeWithTermsOfServiceFieldComponent
   attr_reader :form
-  use_helpers :new_window_link_to
+  delegate :new_window_link_to, to: :helpers
 
   def initialize(form)
     @form = form

@@ -1,9 +1,11 @@
-class Proposals::FormComponent < ApplicationComponent
+load Rails.root.join("app", "components", "proposals", "form_component.rb")
+
+class Proposals::FormComponent
   include TranslatableFormHelper
   include GlobalizeHelper
 
   attr_reader :proposal, :url
-  use_helpers :current_user, :suggest_data, :geozone_select_options
+  delegate :current_user, :suggest_data, :geozone_select_options, to: :helpers
 
   def initialize(proposal, url:)
     @proposal = proposal

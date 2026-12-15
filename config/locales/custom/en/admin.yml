@@ -1,0 +1,7 @@
+en:
+  admin:
+    budget_investments:
+      index:
+        list:
+          description: "Description"
+          email: "Email"

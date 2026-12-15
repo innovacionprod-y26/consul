@@ -1,3 +1,5 @@
+load Rails.root.join("app", "models", "abilities", "administrator.rb")
+
 module Abilities
   class Administrator
     include CanCan::Ability
