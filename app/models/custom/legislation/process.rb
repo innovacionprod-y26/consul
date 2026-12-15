@@ -86,8 +86,8 @@ class Legislation::Process
             allow_blank: true,
             if: -> { allegations_start_date }
 
-  validates :background_color, format: { allow_blank: true, with: CSS_HEX_COLOR }
-  validates :font_color, format: { allow_blank: true, with: CSS_HEX_COLOR }
+  validates :background_color, format: { allow_blank: true, with: ->(*) { CSS_HEX_COLOR }}
+  validates :font_color, format: { allow_blank: true, with: ->(*) { CSS_HEX_COLOR }}
 
   class << self; undef :open; end
   scope :active, -> { where(end_date: Date.current..) }
