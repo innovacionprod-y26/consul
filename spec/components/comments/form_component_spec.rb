@@ -22,7 +22,7 @@ describe Comments::FormComponent do
     let(:process) { create(:legislation_process, :in_debate_phase) }
     let(:question) { create(:legislation_question, process: process) }
 
-    it "prevents unverified users from creating comments" do
+    it "prevents unverified users from creating comments", :consul do
       unverified_user = create(:user)
       sign_in unverified_user
 
