@@ -42,7 +42,7 @@ describe Officing::Residence do
               postal_code: "28001")
       end
 
-      it "is valid" do
+      it "is valid", :consul do
         mock_valid_remote_census_response
 
         expect(custom_residence).to be_valid
@@ -58,7 +58,7 @@ describe Officing::Residence do
         expect(custom_residence).not_to be_valid
       end
 
-      it "is valid without a year of birth when date_of_birth is present" do
+      it "is valid without a year of birth when date_of_birth is present", :consul do
         custom_residence.year_of_birth = nil
 
         mock_valid_remote_census_response
@@ -66,7 +66,7 @@ describe Officing::Residence do
         expect(custom_residence).to be_valid
       end
 
-      it "is not valid without a date of birth" do
+      it "is not valid without a date of birth", :consul do
         custom_residence.date_of_birth = nil
 
         mock_valid_remote_census_response
@@ -74,7 +74,7 @@ describe Officing::Residence do
         expect(custom_residence).not_to be_valid
       end
 
-      it "is not valid without a postal_code" do
+      it "is not valid without a postal_code", :consul do
         custom_residence.postal_code = nil
 
         mock_valid_remote_census_response
@@ -97,7 +97,7 @@ describe Officing::Residence do
         end
       end
 
-      it "stores failed census calls and set postal_code attribute" do
+      it "stores failed census calls and set postal_code attribute", :consul do
         Setting["remote_census.request.date_of_birth"] = ""
 
         residence = build(:officing_residence,
@@ -125,7 +125,7 @@ describe Officing::Residence do
     end
 
     describe "allowed age" do
-      it "is not valid if user is under allowed age" do
+      it "is not valid if user is under allowed age", :consul do
         allow(residence).to receive(:response_date_of_birth).and_return(15.years.ago)
 
         expect(residence).not_to be_valid
@@ -191,7 +191,7 @@ describe Officing::Residence do
       expect(user.geozone).to eq(geozone)
     end
 
-    it "makes half-verified users fully verified" do
+    it "makes half-verified users fully verified", :consul do
       user = create(:user,
                     residence_verified_at: Time.current,
                     document_type: "1",
@@ -205,7 +205,7 @@ describe Officing::Residence do
       expect(user.reload).to be_level_three_verified
     end
 
-    it "stores failed census calls" do
+    it "stores failed census calls", :consul do
       residence = build(:officing_residence, :invalid, document_number: "12345678Z")
       residence.save
 
