@@ -123,7 +123,7 @@ describe SignatureSheet do
     end
 
     context "with remote census active", :remote_census do
-      it "creates signatures for each group with document_number" do
+      it "creates signatures for each group with document_number", :consul do
         Setting["remote_census.request.date_of_birth"] = nil
         Setting["remote_census.request.postal_code"] = nil
 
@@ -142,7 +142,7 @@ describe SignatureSheet do
         expect(Signature.last.postal_code).to be nil
       end
 
-      it "creates signatures for each group with document_number and date_of_birth" do
+      it "creates signatures for each group with document_number and date_of_birth", :consul do
         Setting["remote_census.request.postal_code"] = nil
 
         required_fields_to_verify = "123A, 01/01/1980; 456B, 01/02/1980"
@@ -160,7 +160,7 @@ describe SignatureSheet do
         expect(Signature.last.postal_code).to be nil
       end
 
-      it "creates signatures for each group with document_number and postal_code" do
+      it "creates signatures for each group with document_number and postal_code", :consul do
         Setting["remote_census.request.date_of_birth"] = nil
 
         required_fields_to_verify = "123A, 28001; 456B, 28002"
@@ -178,7 +178,7 @@ describe SignatureSheet do
         expect(Signature.last.postal_code).to eq("28002")
       end
 
-      it "creates signatures for each group with document_number, postal_code and date_of_birth" do
+      it "creates signatures for each group with document_number, postal_code and date_of_birth", :consul do
         required_fields_to_verify = "123A, 01/01/1980, 28001; 456B, 01/02/1980, 28002"
         signature_sheet = create(:signature_sheet, required_fields_to_verify: required_fields_to_verify)
 

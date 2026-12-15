@@ -230,7 +230,7 @@ describe Signature do
     end
 
     describe "document in census throught CustomCensusApi" do
-      it "calls assign_vote_to_user", :remote_census do
+      it "calls assign_vote_to_user", :remote_census, :consul do
         signature = create(:signature, document_number: "12345678Z",
                                        date_of_birth: "31/12/1980",
                                        postal_code: "28013")
