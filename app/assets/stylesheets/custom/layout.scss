@@ -1,0 +1,18 @@
+// SDG goals
+
+ul.sdg-goal-list {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0 !important;
+  list-style: none !important;
+}
+
+ul.sdg-goal-list > li {
+  flex: 0 0 calc((100% - 5 * 1.5%) / 6) !important;
+}
+
+ul.sdg-goal-list > li .sdg-goal-icon {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+}
