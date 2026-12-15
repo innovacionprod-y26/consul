@@ -3,7 +3,7 @@ module Verification
 
   included do
     scope :residence_verified, -> { where.not(residence_verified_at: nil) }
-    scope :residence_unverified, -> { excluding(residence_verified) }
+    scope :residence_unverified, -> { where(residence_verified_at: nil) }
     scope :residence_and_phone_verified, -> { residence_verified.where.not(confirmed_phone: nil) }
     scope :residence_or_phone_unverified, -> { residence_unverified.or(where(confirmed_phone: nil)) }
     scope :phone_not_fully_confirmed, -> { where(unconfirmed_phone: nil).or(where(confirmed_phone: nil)) }
@@ -27,15 +27,21 @@ module Verification
   end
 
   def verification_email_sent?
-    return true
+    return true if skip_verification?
+
+    email_verification_token.present?
   end
 
   def verification_sms_sent?
-    return true
+    return true if skip_verification?
+
+    unconfirmed_phone.present? && sms_confirmation_code.present?
   end
 
   def verification_letter_sent?
-    return true
+    return true if skip_verification?
+
+    letter_requested_at.present? && letter_verification_code.present?
   end
 
   def residence_verified?
@@ -45,7 +51,9 @@ module Verification
   end
 
   def sms_verified?
-    return true
+    return true if skip_verification?
+
+    confirmed_phone.present?
   end
 
   def level_two_verified?
