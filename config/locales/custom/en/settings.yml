@@ -1,0 +1,14 @@
+en:
+  settings:
+    linkedin_handle: "LinkedIn handle"
+    linkedin_handle_description: "If filled in it will appear in the footer"
+    tiktok_handle: "TikTok handle"
+    tiktok_handle_description: "If filled in it will appear in the footer"
+    rrss_link: "More social networks"
+    rrss_link_description: "Link to all social networks"
+    contact_email: "Contact email"
+    contact_email_description: "Contact email for users"
+    physical_address: "Physical address"
+    physical_address_description: "Physical address of the headquarters"
+    phone_number: "Phone number"
+    phone_number_description: "Contact phone number"

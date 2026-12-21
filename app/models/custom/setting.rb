@@ -15,23 +15,19 @@ class Setting
     # so will overwrite the values of all existing settings in the
     # database, so use with care.
     #
-    # The tests in the spec/ folder rely on CONSUL DEMOCRACY's default
-    # settings, so it's recommended not to change the default settings
-    # in the test environment.
+    # The custom settings below only add new keys (all nil), so they are
+    # also created in the test environment: the admin settings page lists
+    # them and fails if they don't exist.
     def defaults
-      if Rails.env.test?
-        consul_defaults
-      else
-        consul_defaults.merge({
-          # Overwrite default CONSUL DEMOCRACY settings or add new settings here
-          "linkedin_handle": nil,
-          "tiktok_handle": nil,
-          "rrss_link": nil,
-          "contact_email": nil,
-          "physical_address": nil,
-          "phone_number": nil,
-        })
-      end
+      consul_defaults.merge({
+        # Overwrite default CONSUL DEMOCRACY settings or add new settings here
+        "linkedin_handle": nil,
+        "tiktok_handle": nil,
+        "rrss_link": nil,
+        "contact_email": nil,
+        "physical_address": nil,
+        "phone_number": nil,
+      })
     end
   end
 end
