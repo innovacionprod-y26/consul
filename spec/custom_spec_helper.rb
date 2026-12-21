@@ -19,6 +19,9 @@ end
 
 Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeWildcardOriginReset)
 
+# 1x1 transparent GIF: a tiles provider that doesn't make any request
+TRANSPARENT_TILE = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7".freeze
+
 RSpec.configure do |config|
   # Add the :consul tag to tests which make sense in the original
   # version of CONSUL DEMOCRACY but don't make sense in your application
@@ -33,7 +36,7 @@ RSpec.configure do |config|
   # each machine's secrets (nor request tiles from the internet).
   config.before(:each, type: :system) do
     secrets = Rails.application.secrets
-    secrets.map_tiles_provider = "/test-tiles/{z}/{x}/{y}.png" if secrets.map_tiles_provider.blank?
+    secrets.map_tiles_provider = TRANSPARENT_TILE if secrets.map_tiles_provider.blank?
     secrets.map_tiles_provider_attribution = "Test tiles" if secrets.map_tiles_provider_attribution.blank?
   end
 end
