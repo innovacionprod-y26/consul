@@ -1,0 +1,9 @@
+en:
+  devise_views:
+    users:
+      registrations:
+        new:
+          privacy_link: data processing
+          terms: By registering you accept the %{terms_link} and have been informed about the %{privacy_link}.
+          terms_link: terms and conditions of use
+          terms_title: By registering you accept the terms and conditions of use
