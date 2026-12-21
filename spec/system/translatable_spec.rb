@@ -192,7 +192,7 @@ describe "Public area translatable records" do
         let(:translatable) { create(:debate) }
         let(:path) { edit_debate_path(translatable) }
 
-        scenario "Changes the existing translation" do
+        scenario "Changes the existing translation", :consul do
           visit path
 
           select "Español", from: "Current language"
