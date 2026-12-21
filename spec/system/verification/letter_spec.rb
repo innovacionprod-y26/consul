@@ -30,7 +30,7 @@ describe "Verify Letter" do
     expect(page).to have_current_path(new_residence_path)
   end
 
-  scenario "Deny access unless verified phone/email" do
+  scenario "Deny access unless verified phone/email", :consul do
     user = create(:user, residence_verified_at: Time.current)
 
     login_as(user)

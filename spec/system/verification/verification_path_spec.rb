@@ -31,7 +31,7 @@ describe "Verification path" do
     expect(page).to have_current_path(edit_letter_path)
   end
 
-  scenario "User is level two verified" do
+  scenario "User is level two verified", :consul do
     user = create(:user, residence_verified_at: Time.current, confirmed_phone: "666666666")
 
     login_as(user)
@@ -40,7 +40,7 @@ describe "Verification path" do
     expect(page).to have_current_path(new_letter_path)
   end
 
-  scenario "User received a verification sms" do
+  scenario "User received a verification sms", :consul do
     user = create(:user,
                   residence_verified_at: Time.current,
                   unconfirmed_phone: "666666666",
@@ -52,7 +52,7 @@ describe "Verification path" do
     expect(page).to have_current_path(edit_sms_path)
   end
 
-  scenario "User received verification email" do
+  scenario "User received verification email", :consul do
     user = create(:user, residence_verified_at: Time.current, email_verification_token: "1234")
 
     login_as(user)
@@ -65,7 +65,7 @@ describe "Verification path" do
     expect(page).to have_current_path(verification_redirect)
   end
 
-  scenario "User has verified residence" do
+  scenario "User has verified residence", :consul do
     user = create(:user, residence_verified_at: Time.current)
 
     login_as(user)
