@@ -36,8 +36,6 @@ module Budgets
     has_orders ->(c) { c.instance_variable_get(:@budget).investments_orders }, only: :index
     has_filters ->(c) { c.instance_variable_get(:@budget).investments_filters }, only: [:index, :show, :suggest]
 
-    invisible_captcha only: [:create, :update], honeypot: :subtitle, scope: :budget_investment
-
     helper_method :resource_model, :resource_name
     respond_to :html, :js
 
