@@ -27,4 +27,13 @@ RSpec.configure do |config|
   # Using this tag will help maintaining the test suite when doing custom
   # changes and when upgrading to a newer version of CONSUL DEMOCRACY
   config.filter_run_excluding consul: true
+
+  # Maps need a tiles provider, which normally comes from the secrets file.
+  # Use a local fake one when it isn't defined so system specs don't depend on
+  # each machine's secrets (nor request tiles from the internet).
+  config.before(:each, type: :system) do
+    secrets = Rails.application.secrets
+    secrets.map_tiles_provider = "/test-tiles/{z}/{x}/{y}.png" if secrets.map_tiles_provider.blank?
+    secrets.map_tiles_provider_attribution = "Test tiles" if secrets.map_tiles_provider_attribution.blank?
+  end
 end
