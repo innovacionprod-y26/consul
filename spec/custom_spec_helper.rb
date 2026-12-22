@@ -37,6 +37,6 @@ RSpec.configure do |config|
   config.before(:each, type: :system) do
     secrets = Rails.application.secrets
     secrets.map_tiles_provider = TRANSPARENT_TILE if secrets.map_tiles_provider.blank?
-    secrets.map_tiles_provider_attribution = "Test tiles" if secrets.map_tiles_provider_attribution.blank?
+    secrets.map_tiles_provider_attribution = "© OpenStreetMap contributors" if secrets.map_tiles_provider_attribution.blank?
   end
 end
