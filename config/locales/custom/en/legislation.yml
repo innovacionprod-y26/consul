@@ -1,0 +1,13 @@
+en:
+  legislation:
+    processes:
+      proposals:
+        create: Create a contribution
+    proposals:
+      form:
+        tags_instructions: "Tag this contribution. You can choose from the suggested categories or enter your own"
+        tags_label: "Categories"
+        new:
+          submit_button: Create proposal
+        edit:
+          edit_button: Edit proposal

@@ -5,3 +5,5 @@ en:
         list:
           description: "Description"
           email: "Email"
+    menu:
+      debates_topics: Debates topics
