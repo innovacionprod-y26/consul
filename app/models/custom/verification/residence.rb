@@ -27,8 +27,6 @@ class Verification::Residence
   private
 
     def residency_valid?
-      def residency_valid?
-        census_data.valid?
-      end
+      census_data.valid?
     end
 end

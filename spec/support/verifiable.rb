@@ -85,7 +85,7 @@ shared_examples_for "verifiable" do
   end
 
   describe "#sms_verified?" do
-    it "is true only if confirmed_phone" do
+    it "is true only if confirmed_phone", :consul do
       user = create(:user, confirmed_phone: "123456789")
       expect(user.sms_verified?).to be true
 
@@ -95,7 +95,7 @@ shared_examples_for "verifiable" do
   end
 
   describe "#level_two_verified?" do
-    it "is true if manually set, or if residence_verified_at and confirmed_phone" do
+    it "is true if manually set, or if residence_verified_at and confirmed_phone", :consul do
       user = create(:user, level_two_verified_at: Time.current)
       expect(user.level_two_verified?).to be true
 
@@ -132,7 +132,7 @@ shared_examples_for "verifiable" do
   end
 
   describe "#verification_email_sent?" do
-    it "is true only if user has email_verification_token" do
+    it "is true only if user has email_verification_token", :consul do
       user = create(:user, email_verification_token: "xxxxxxx")
       expect(user.verification_email_sent?).to be true
 
@@ -142,7 +142,7 @@ shared_examples_for "verifiable" do
   end
 
   describe "#verification_sms_sent?" do
-    it "is true if user has unconfirmed_phone & sms_confirmation_code" do
+    it "is true if user has unconfirmed_phone & sms_confirmation_code", :consul do
       user = create(:user, unconfirmed_phone: "666666666", sms_confirmation_code: "666")
       expect(user.verification_sms_sent?).to be true
 
@@ -158,7 +158,7 @@ shared_examples_for "verifiable" do
   end
 
   describe "#verification_letter_sent?" do
-    it "is true if user has letter_requested_at & letter_verification_code" do
+    it "is true if user has letter_requested_at & letter_verification_code", :consul do
       user = create(:user, letter_requested_at: Time.current, letter_verification_code: "666")
       expect(user.verification_letter_sent?).to be true
 

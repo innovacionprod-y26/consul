@@ -40,7 +40,7 @@ describe Verification::Residence do
       expect(residence.errors[:document_number]).to include("has already been taken")
     end
 
-    it "validates census terms" do
+    it "validates census terms", :consul do
       residence.terms_of_service = nil
       expect(residence).not_to be_valid
     end
@@ -244,7 +244,7 @@ describe Verification::Residence do
   end
 
   describe "tries" do
-    it "increases tries after a call to the Census" do
+    it "increases tries after a call to the Census", :consul do
       residence.postal_code = "28011"
       residence.valid?
       expect(residence.user.lock.tries).to eq(1)
@@ -258,7 +258,7 @@ describe Verification::Residence do
   end
 
   describe "Failed census call" do
-    it "stores failed census API calls" do
+    it "stores failed census API calls", :consul do
       residence = build(:verification_residence, :invalid, document_number: "12345678Z")
       residence.save
 
