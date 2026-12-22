@@ -2,7 +2,7 @@ require "rails_helper"
 
 describe Layout::FooterComponent do
   describe "description links" do
-    it "generates links that open in the same tab" do
+    it "generates links that open in the same tab", :consul do
       render_inline Layout::FooterComponent.new
 
       page.find(".info") do |info|
@@ -22,7 +22,7 @@ describe Layout::FooterComponent do
   end
 
   describe "link to manage cookies" do
-    it "shows a link to the cookies management modal when the cookies consent is enabled" do
+    it "shows a link to the cookies management modal when the cookies consent is enabled", :consul do
       Setting["feature.cookies_consent"] = true
 
       render_inline Layout::FooterComponent.new
