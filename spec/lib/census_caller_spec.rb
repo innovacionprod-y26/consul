@@ -48,7 +48,7 @@ describe CensusCaller do
       let(:valid_body) { { response: { data: { document_number: "12345678" }}} }
       let(:invalid_body) { { response: { data: {}}} }
 
-      it "returns remote census api response when it's available and response is valid" do
+      it "returns remote census api response when it's available and response is valid", :consul do
         remote_census_api_response = RemoteCensusApi::Response.new(valid_body)
         allow_any_instance_of(RemoteCensusApi).to receive(:call).and_return(remote_census_api_response)
 
@@ -58,7 +58,7 @@ describe CensusCaller do
       end
 
       it "returns remote census api response when it's available and valid without send
-          date_of_birth and postal_code" do
+          date_of_birth and postal_code", :consul do
         remote_census_api_response = RemoteCensusApi::Response.new(valid_body)
         allow_any_instance_of(RemoteCensusApi).to receive(:call).and_return(remote_census_api_response)
 

@@ -382,7 +382,7 @@ describe MachineLearning do
     before { DEBUGGER__::CONFIG[:fork_mode] = "parent" }
     after { DEBUGGER__::CONFIG[:fork_mode] = original_fork_mode }
 
-    it "returns true if python script executed correctly" do
+    it "returns true if python script executed correctly", :consul do
       machine_learning = MachineLearning.new(job)
 
       command = "cd #{MachineLearning::SCRIPTS_FOLDER} && python script.py 2>&1"
@@ -399,7 +399,7 @@ describe MachineLearning do
       expect(job.error).not_to be_present
     end
 
-    it "returns false if python script errored" do
+    it "returns false if python script errored", :consul do
       machine_learning = MachineLearning.new(job)
 
       command = "cd #{MachineLearning::SCRIPTS_FOLDER} && python script.py 2>&1"

@@ -7,3 +7,5 @@ en:
           email: "Email"
     menu:
       debates_topics: Debates topics
+    machine_learning:
+      invalid_script: The selected script is not valid.

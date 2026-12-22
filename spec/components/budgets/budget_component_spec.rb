@@ -66,7 +66,7 @@ describe Budgets::BudgetComponent do
                                "[style*='url(\\''][style*='clippy(with_brackets).jpg\\'']"
     end
 
-    it "escapes single quotes in the background image filename" do
+    it "escapes single quotes in the background image filename", :consul do
       budget.update!(image: create(:image, attachment: fixture_file_upload("clippy_with_'quotes'.jpg")))
 
       render_inline Budgets::BudgetComponent.new(budget)

@@ -1705,6 +1705,7 @@ es:
           no_records_found: No se han encontrado registros.
     machine_learning:
       cancel: "Cancelar operación"
+      invalid_script: "El script seleccionado no es válido."
       cancel_alert: "Esta acción cancelará el script actual y será necesario ejecutar el script de nuevo."
       comments_summary: "Resumen de comentarios"
       comments_summary_description: "Muestra un resumen de comentarios generado automáticamente en todos los elementos que pueden ser comentados."
