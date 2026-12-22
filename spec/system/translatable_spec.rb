@@ -35,7 +35,7 @@ describe "Public area translatable records" do
       expect(page).to have_content "2032 will make Australia famous again"
     end
 
-    scenario "Add multiple translations at once" do
+    scenario "Add multiple translations at once", :consul do
       budget = create(:budget_heading, name: "Everywhere").group.budget
 
       visit new_budget_investment_path(budget)
@@ -66,7 +66,7 @@ describe "Public area translatable records" do
       expect(page).to have_content "Proposal created successfully"
     end
 
-    scenario "Add a translation for a locale with non-underscored name" do
+    scenario "Add a translation for a locale with non-underscored name", :consul do
       budget = create(:budget_heading, name: "Everywhere").group.budget
 
       visit new_budget_investment_path(budget)
@@ -192,7 +192,7 @@ describe "Public area translatable records" do
         let(:translatable) { create(:debate) }
         let(:path) { edit_debate_path(translatable) }
 
-        scenario "Changes the existing translation" do
+        scenario "Changes the existing translation", :consul do
           visit path
 
           select "Español", from: "Current language"

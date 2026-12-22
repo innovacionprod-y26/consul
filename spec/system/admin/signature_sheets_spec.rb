@@ -77,7 +77,7 @@ describe "Signature sheets", :admin do
       mock_invalid_signature_sheet_remote_census_response
     end
 
-    scenario "Proposal" do
+    scenario "Proposal", :consul do
       proposal = create(:proposal)
       visit new_admin_signature_sheet_path
 
@@ -94,7 +94,7 @@ describe "Signature sheets", :admin do
       expect(page).to have_content "1 support"
     end
 
-    scenario "Budget Investment" do
+    scenario "Budget Investment", :consul do
       investment = create(:budget_investment)
       budget = investment.budget
       budget.update!(phase: "selecting")

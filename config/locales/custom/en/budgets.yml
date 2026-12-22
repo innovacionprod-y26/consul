@@ -1,0 +1,36 @@
+en:
+  budgets:
+    investments:
+      form:
+        description_label: Description
+        category_label: Category
+        categories:
+          parques_infantiles_instalacion: "Playgrounds: Installation"
+          parques_infantiles_mejora: "Playgrounds: Improvement"
+          mobiliario_urbano_bancos_sustitucion: "Street furniture: Bench replacement"
+          mobiliario_urbano_bancos_instalacion: "Street furniture: Bench installation"
+          mobiliario_urbano_fuentes_sustitucion: "Street furniture: Fountain replacement"
+          mobiliario_urbano_fuentes_instalacion: "Street furniture: Fountain installation"
+          mobiliario_urbano_farolas_sustitucion: "Street furniture: Street lamp replacement"
+          mobiliario_urbano_farolas_instalacion: "Street furniture: Street lamp installation"
+          mobiliario_urbano_papeleras_sustitucion: "Street furniture: Litter bin replacement"
+          mobiliario_urbano_papeleras_instalacion: "Street furniture: Litter bin installation"
+          mobiliario_urbano_letras_sustitucion: "Street furniture: Letter sign replacement"
+          mobiliario_urbano_letras_instalacion: "Street furniture: Letter sign installation"
+          mobiliario_urbano_barandillas_sustitucion: "Street furniture: Railing replacement"
+          mobiliario_urbano_barandillas_instalacion: "Street furniture: Railing installation"
+          mobiliario_urbano_ornamentales_sustitucion: "Street furniture: Ornamental element replacement"
+          mobiliario_urbano_ornamentales_instalacion: "Street furniture: Ornamental element installation"
+          mobiliario_urbano_toldos_sustitucion: "Street furniture: Shade awning replacement"
+          mobiliario_urbano_toldos_instalacion: "Street furniture: Shade awning installation"
+          mobiliario_urbano_alumbrado_sustitucion: "Street furniture: Special lighting replacement"
+          mobiliario_urbano_alumbrado_instalacion: "Street furniture: Special lighting installation"
+          medio_ambiente_zonas_verdes_creacion: "Environment / Green areas: Creation"
+          medio_ambiente_zonas_verdes_acondicionamiento: "Environment / Green areas: Refurbishment"
+          medio_ambiente_zonas_verdes_intervencion_alcorques: "Environment / Green areas: Tree pit works"
+          parques_caninos_creacion: "Dog parks: Creation"
+          parques_caninos_acondicionamiento: "Dog parks: Refurbishment"
+          equipamientos_deportivos_renovacion: "Sports facilities: Renewal"
+          equipamientos_deportivos_reposicion: "Sports facilities: Replacement"
+          equipamientos_deportivos_acondicionamiento: "Sports facilities: Refurbishment of sports elements"
+          equipamientos_deportivos_construccion: "Sports facilities: Construction and installation of gym equipment and sports areas"

@@ -587,7 +587,7 @@ describe "Budget Investments" do
       expect(page).to have_current_path(new_budget_investment_path(budget))
     end
 
-    scenario "Create with single heading" do
+    scenario "Create with single heading", :consul do
       login_as(author)
 
       visit new_budget_investment_path(budget)
@@ -644,7 +644,7 @@ describe "Budget Investments" do
       expect(page).not_to have_content "Health"
     end
 
-    scenario "Create with multiple groups" do
+    scenario "Create with multiple groups", :consul do
       education = create(:budget_group, budget: budget, name: "Education")
 
       create(:budget_heading, group: group, name: "Medical supplies")
@@ -1736,7 +1736,7 @@ describe "Budget Investments" do
       budget.update!(phase: "accepting")
     end
 
-    scenario "create budget investment with sdg related list" do
+    scenario "create budget investment with sdg related list", :consul do
       login_as(author)
       visit new_budget_investment_path(budget)
       fill_in_new_investment_title with: "A title for a budget investment related with SDG related content"

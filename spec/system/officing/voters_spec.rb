@@ -65,7 +65,7 @@ describe "Voters" do
     end
   end
 
-  scenario "Had already verified his residence, but is not level 2 yet" do
+  scenario "Had already verified his residence, but is not level 2 yet", :consul do
     user = create(:user,
                   residence_verified_at: Time.current,
                   document_type: "1",

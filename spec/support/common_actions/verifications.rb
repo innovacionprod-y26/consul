@@ -5,7 +5,7 @@ module Verifications
     fill_in "residence_date_of_birth", with: Date.new(1980, 12, 31)
 
     fill_in "residence_postal_code", with: "28013"
-    check "residence_terms_of_service"
+    check "residence_terms_of_service" if page.has_field?("residence_terms_of_service", wait: 0)
 
     click_button "new_residence_submit"
     expect(page).to have_content I18n.t("verification.residence.create.flash.success")

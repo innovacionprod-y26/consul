@@ -23,7 +23,7 @@ describe "Executions" do
     within(".budgets-stats") { expect(page).to have_content budget.name }
   end
 
-  scenario "only displays investments with milestones" do
+  scenario "only displays investments with milestones", :consul do
     create(:milestone, milestoneable: investment1)
 
     visit budget_path(budget)
@@ -44,7 +44,7 @@ describe "Executions" do
     expect(page).to have_content(investment1.title)
   end
 
-  scenario "Do not display headings with no winning investments for selected status" do
+  scenario "Do not display headings with no winning investments for selected status", :consul do
     create(:milestone, milestoneable: investment1)
 
     empty_group   = create(:budget_group, budget: budget)

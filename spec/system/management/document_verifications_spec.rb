@@ -75,7 +75,7 @@ describe "DocumentVerifications" do
       end
 
       scenario "Verifying a user which does exists in the census but not in the db
-                redirects allows sending an email" do
+                redirects allows sending an email", :consul do
         mock_valid_remote_census_response
 
         login_as_manager

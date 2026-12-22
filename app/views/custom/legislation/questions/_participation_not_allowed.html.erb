@@ -4,6 +4,13 @@
       <%= t("legislation.questions.participation.organizations") %>
     </p>
   </div>
+<% elsif user_signed_in? && current_user.unverified? %>
+  <div class="participation-not-allowed">
+    <p>
+      <%= sanitize(t("legislation.questions.participation.verified_only",
+                     verify_account: link_to_verify_account)) %>
+    </p>
+  </div>
 <% elsif !user_signed_in? %>
   <div class="participation-not-allowed">
     <%= sanitize(t("legislation.questions.participation.unauthenticated",

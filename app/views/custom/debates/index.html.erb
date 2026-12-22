@@ -44,7 +44,7 @@
 
     <div class="row">
       <div class="small-12 column">
-        <%= render Shared::ViewModeComponent.new %>
+        <%= render "view_mode" %>
       </div>
     </div>
 
@@ -57,10 +57,10 @@
     </div>
 
     <% if @debates.any? || current_user.blank? %>
-      <% @debates.each do |debate| %>
-        <% if default_view_mode? %>
-          <%= render "debates/debate", debate: debate %>
-        <% else %>
+      <% if debates_default_view? %>
+        <%= render @debates %>
+      <% else %>
+        <% @debates.each do |debate| %>
           <%= render "debates/debate_minimal", debate: debate %>
         <% end %>
       <% end %>

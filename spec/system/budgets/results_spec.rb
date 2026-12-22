@@ -50,7 +50,7 @@ describe "Results" do
     expect(page).not_to have_link "See results"
   end
 
-  scenario "Diplays winner investments" do
+  scenario "Diplays winner investments", :consul do
     create(:budget_heading, group: group)
 
     visit budget_path(budget)
@@ -68,7 +68,7 @@ describe "Results" do
     end
   end
 
-  scenario "Show non winner & incompatible investments" do
+  scenario "Show non winner & incompatible investments", :consul do
     visit budget_path(budget)
     click_link "See results"
     click_link "Show all"
@@ -145,7 +145,7 @@ describe "Results" do
     expect(page).to have_content "You do not have permission to carry out the action"
   end
 
-  scenario "No incompatible investments" do
+  scenario "No incompatible investments", :consul do
     Budget::Investment.incompatible.first.update!(incompatible: false, title: "Compatible investment")
 
     visit budget_path(budget)

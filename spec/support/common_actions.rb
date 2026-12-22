@@ -60,6 +60,14 @@ module CommonActions
     fill_in_new_investment_title with: "Budget investment title"
     fill_in_ckeditor "Description", with: "Budget investment description"
     check :budget_investment_terms_of_service
+    choose_budget_investment_category
+  end
+
+  # Malaga requires a category to create budget investments
+  def choose_budget_investment_category
+    category = Budget::Investment::CATEGORY_OPTIONS.first if Budget::Investment.const_defined?(:CATEGORY_OPTIONS)
+    field = "budget_investment_category_#{category}"
+    choose field if category && page.has_field?(field, type: :radio, wait: 0)
   end
 
   def fill_in_new_proposal_title(with:)

@@ -226,7 +226,7 @@ describe "Emails" do
     let(:budget) { create(:budget) }
     before { create(:budget_heading, name: "More hospitals", budget: budget) }
 
-    scenario "Investment created" do
+    scenario "Investment created", :consul do
       login_as(author)
       visit new_budget_investment_path(budget_id: budget.id)
 

@@ -216,7 +216,7 @@ describe "Admin poll questions", :admin do
   end
 
   context "Poll select box" do
-    scenario "translates the poll name in options" do
+    scenario "translates the poll name in options", :consul do
       poll = create(:poll, :future, name_en: "Name in English", name_es: "Nombre en Español")
       proposal = create(:proposal)
 

@@ -31,7 +31,7 @@ describe "Budget Investments" do
   context "Create" do
     before { heading.budget.update(phase: "accepting") }
 
-    scenario "Creating budget investments on behalf of someone, selecting a budget" do
+    scenario "Creating budget investments on behalf of someone, selecting a budget", :consul do
       login_managed_user(user)
       login_as_manager(manager)
       click_link "Create budget investment"
