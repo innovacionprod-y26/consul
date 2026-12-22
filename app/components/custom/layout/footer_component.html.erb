@@ -76,6 +76,9 @@
           </li>
         <% end %>
       </ul>
+      <% if content_block("footer").present? %>
+        <div class="social"><%= raw content_block("footer") %></div>
+      <% end %>
     </div>
 
     <div class="footer-logo small-12 large-6 column">
@@ -87,7 +90,7 @@
 
   <div class="footer-subfooter">
     <div class="row">
-    <ul class="no-bullet inline-block">
+    <ul class="no-bullet inline-block legal">
       <li class="inline-block"><%= link_to t("layouts.footer.legal"), 'https://www.malaga.eu/informacion-general/aviso-legal/', target: "blank" %>&nbsp;|</li>
       <li class="inline-block"><%= link_to t("layouts.footer.privacy"), 'https://www.malaga.eu/informacion-general/politica-de-privacidad/', target: "blank" %>&nbsp;|</li>
       <li class="inline-block"><%= link_to t("layouts.footer.accessibility"), 'https://www.malaga.eu/informacion-general/accesibilidad/', target: "blank" %>&nbsp;|</li>
@@ -102,6 +105,7 @@
             </a>
           </li>
         <% end %>
+        <%= raw footer_legal_content_block %>
     </ul>
     </div>
     <div class="row">
