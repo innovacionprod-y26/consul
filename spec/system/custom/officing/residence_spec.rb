@@ -32,8 +32,13 @@ describe "Residence (Málaga)", :with_frozen_time do
     scenario "Verify voter with date of birth and postal code" do
       allow_any_instance_of(RemoteCensusRestApi).to receive(:get_response_body).and_return(
         par: { estado: 1 },
-        response: { data: { document_number: "-1", date_of_birth: "31/12/1980", postal_code: "28013",
-                            district_code: "01", gender: "Varón", name: "William", surname: "Widmore" } }
+        response: { data: { document_number: "-1",
+                            date_of_birth: "31/12/1980",
+                            postal_code: "28013",
+                            district_code: "01",
+                            gender: "Varón",
+                            name: "William",
+                            surname: "Widmore" }}
       )
 
       fill_in_officing_residence

@@ -5,8 +5,13 @@ describe "DocumentVerifications (Málaga)" do
     scenario "Verifying a user which exists in the census but not in the db allows sending an email" do
       allow_any_instance_of(RemoteCensusRestApi).to receive(:get_response_body).and_return(
         par: { estado: 1 },
-        response: { data: { document_number: "-1", date_of_birth: "31/12/1980", postal_code: "28013",
-                            district_code: "01", gender: "Varón", name: "William", surname: "Widmore" } }
+        response: { data: { document_number: "-1",
+                            date_of_birth: "31/12/1980",
+                            postal_code: "28013",
+                            district_code: "01",
+                            gender: "Varón",
+                            name: "William",
+                            surname: "Widmore" }}
       )
 
       login_as_manager

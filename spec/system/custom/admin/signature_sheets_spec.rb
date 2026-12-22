@@ -5,13 +5,19 @@ describe "Signature sheets (Málaga)", :admin do
     before do
       valid_document = Base64.encode64("12345678Z").gsub("\n", "")
 
-      allow_any_instance_of(RemoteCensusRestApi).to receive(:get_response_body) do |_api, _type, document, *_args|
+      api = RemoteCensusRestApi
+      allow_any_instance_of(api).to receive(:get_response_body) do |_api, _type, document, *|
         if document == valid_document
           { par: { estado: 1 },
-            response: { data: { document_number: "-1", date_of_birth: "31/12/1980", postal_code: "28013",
-                                district_code: "01", gender: "Varón", name: "William", surname: "Widmore" } } }
+            response: { data: { document_number: "-1",
+                                date_of_birth: "31/12/1980",
+                                postal_code: "28013",
+                                district_code: "01",
+                                gender: "Varón",
+                                name: "William",
+                                surname: "Widmore" }}}
         else
-          { par: { estado: 0 } }
+          { par: { estado: 0 }}
         end
       end
     end
