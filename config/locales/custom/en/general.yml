@@ -2,3 +2,5 @@ en:
   layouts:
     footer:
       copyright: © Ayuntamiento de Málaga
+  form:
+    accept_terms_title: I agree to the Privacy Policy and the Terms and conditions of use
