@@ -63,7 +63,7 @@ describe CommentsController do
       end.not_to change { annotation.reload.comments_count }
     end
 
-    it "does not create a comment for unverified users when the commentable requires it" do
+    it "does not create a comment for unverified users when the commentable requires it", :consul do
       sign_in unverified_user
 
       expect do
