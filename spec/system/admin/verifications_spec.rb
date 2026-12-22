@@ -45,7 +45,7 @@ describe "Incomplete verifications", :admin do
     end
   end
 
-  scenario "Phone not given" do
+  scenario "Phone not given", :consul do
     incompletely_verified_user = create(:user, residence_verified_at: Time.current, unconfirmed_phone: nil)
 
     visit admin_verifications_path
@@ -55,7 +55,7 @@ describe "Incomplete verifications", :admin do
     end
   end
 
-  scenario "SMS code not confirmed" do
+  scenario "SMS code not confirmed", :consul do
     incompletely_verified_user = create(:user, residence_verified_at: Time.current,
                                                unconfirmed_phone: "611111111",
                                                sms_confirmation_code: "1234",

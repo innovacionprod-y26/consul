@@ -251,7 +251,7 @@ describe "Comments" do
     expect(old_child.body).to appear_before(new_child.body)
   end
 
-  scenario "Turns links into html links" do
+  scenario "Turns links into html links", :consul do
     create(:comment, commentable: resource, body: "Built with http://rubyonrails.org/")
 
     visit polymorphic_path(resource)
