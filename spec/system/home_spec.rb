@@ -2,7 +2,7 @@ require "rails_helper"
 
 describe "Home" do
   context "For not logged users" do
-    scenario "Welcome message" do
+    scenario "Welcome message", :consul do
       visit root_path
 
       expect(page).to have_content "CONSUL"
